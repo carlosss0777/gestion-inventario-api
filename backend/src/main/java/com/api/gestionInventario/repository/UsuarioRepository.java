@@ -15,5 +15,5 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer> {
 
     Optional<Usuario> findByUsername(String username);
 
-    
+    boolean existsByUsernameAndIdUsuarioNot(String username, Integer idUsuario);
 }
