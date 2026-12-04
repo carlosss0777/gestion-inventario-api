@@ -18,6 +18,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 import com.api.gestionInventario.security.jwt.JwtAuthenticationEntryPoint;
 import com.api.gestionInventario.security.jwt.JwtAuthenticationFilter;
+import com.api.gestionInventario.security.jwt.JwtAccessDeniedHandler;
 import com.api.gestionInventario.security.jwt.JwtService;
 
 @Configuration
@@ -25,6 +26,7 @@ import com.api.gestionInventario.security.jwt.JwtService;
 @RequiredArgsConstructor 
 public class SecurityConfig {
     private final JwtAuthenticationEntryPoint jwtAuthenticationEntryPoint;
+    private final JwtAccessDeniedHandler jwtAccessDeniedHandler;
 
     @Bean
     PasswordEncoder passwordEncoder() {
@@ -47,7 +49,9 @@ public class SecurityConfig {
         return http
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .exceptionHandling(exception -> exception.authenticationEntryPoint(jwtAuthenticationEntryPoint))
+                .exceptionHandling(exception -> exception
+                        .authenticationEntryPoint(jwtAuthenticationEntryPoint)
+                        .accessDeniedHandler(jwtAccessDeniedHandler))
                 .authorizeHttpRequests(auth -> auth
                     .requestMatchers("/error").permitAll()
                     .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
