@@ -69,3 +69,12 @@ HELP.md
 # https://github.com/Appaholics/repo2notebook
 _repo2notebook/
 repo2notebook.py
+
+### Frontend (Node / Vite / React)
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+*.local
+npm-debug.log*
+.eslintcache
