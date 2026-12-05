@@ -94,6 +94,7 @@ public class UsuarioServiceImpl implements UsuarioService{
     }
 
     @Override
+    @Transactional 
     public void delete(Integer id) {
         
         Usuario usuario = repository.findByIdUsuarioAndActivoTrue(id)
