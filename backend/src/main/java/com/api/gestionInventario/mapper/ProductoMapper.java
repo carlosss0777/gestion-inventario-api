@@ -21,6 +21,7 @@ public class ProductoMapper {
                 .precio(p.getPrecio())
                 .stockActual(p.getStock())
                 .stockMinimo(p.getStockMinimo())
+                .nivelStock(calcularNivelStock(p.getStock(), p.getStockMinimo()))
                 .descripcion(p.getDescripcion())
                 .build();
 
