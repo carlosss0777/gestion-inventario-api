@@ -36,6 +36,9 @@ public class ProductoRequestDTO {
     @PositiveOrZero(message = "El stock mínimo no puede ser negativo")
     private Integer stockMinimo;
 
+    @PositiveOrZero(message = "El stock mínimo no puede ser negativo")
+    private Integer stock;
+
     @Size(max = 200)
     private String descripcion;
 }
