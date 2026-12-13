@@ -73,12 +73,16 @@ public class ProductoServiceImpl implements ProductoService {
         Producto producto = repository.findByIdProductoAndActivoTrue(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Producto no encontrado con ID: " + id));
 
-        Categoria categoria = categoriaRepository.findByIdCategoriaAndActivoTrue(dto.getIdCategoria())
-                .orElseThrow(() -> new ResourceNotFoundException("Categoría no encontrada con ID: " + dto.getIdCategoria()));
+        Categoria categoria = null;
+        if (dto.getIdCategoria() != null) {
+            categoria = categoriaRepository.findByIdCategoriaAndActivoTrue(dto.getIdCategoria())
+                    .orElseThrow(() -> new ResourceNotFoundException(
+                            "Categoría no encontrada con ID: " + dto.getIdCategoria()));
+        }
 
         mapper.updateEntityFromDTO(dto, producto);
 
-        if(dto.getIdCategoria() != null){
+        if (categoria != null) {
             producto.setCategoria(categoria);
         }
 
