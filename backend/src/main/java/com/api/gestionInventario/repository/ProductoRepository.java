@@ -17,7 +17,7 @@ public interface ProductoRepository extends JpaRepository<Producto, Integer> {
 
     List<Producto> findByNombreProductoContainingIgnoreCaseAndActivoTrue(String nombreProducto);
 
-    @Query("SELECT  p FROM Producto p WHERE p.activo = true AND p.stockActual <= p.stockMinimo") 
+    @Query("SELECT p FROM Producto p WHERE p.activo = true AND p.stock <= p.stockMinimo")
     List<Producto> findProductosConStockBajo();
 
     
