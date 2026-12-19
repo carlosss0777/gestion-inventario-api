@@ -17,6 +17,9 @@ public class VentaRequestDTO {
     @Size(max = 100, message = "El nombre del cliente no puede exceder los 100 caracteres")
     private String nombreCliente;
 
+    @Size(max = 150, message = "El nombre del cliente no puede exceder los 100 caracteres")
+    private String motivo;
+
     @Valid
     @NotEmpty(message = "La lista de detalles de venta no puede estar vacía")
     private List<DetalleVentaRequestDTO> detalles; 
