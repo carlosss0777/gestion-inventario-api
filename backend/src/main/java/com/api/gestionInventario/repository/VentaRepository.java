@@ -18,10 +18,10 @@ public interface VentaRepository extends JpaRepository<Venta, Integer>{
     Page<Venta> findByUsuario_IdUsuario(Integer idUsuario, Pageable pageable);
 
     @EntityGraph(attributePaths = "usuario")
-    Page<Venta> findDistinctByDetalles_Producto_IdProducto(Integer idProducto);
+    Page<Venta> findDistinctByDetalles_Producto_IdProducto(Integer idProducto, Pageable pageable);
 
     List<Venta> findByEstado(EstadoVenta estado);
 
     @EntityGraph(attributePaths = {"detalles", "detalles.producto", "usuario"})
-    Optional<Venta> findWithDetallesById(Integer idVenta);
+    Optional<Venta> findWithDetallesByIdVenta(Integer idVenta);
 }
