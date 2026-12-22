@@ -1,0 +1,24 @@
+info:
+  name: Update
+  type: http
+  seq: 6
+
+http:
+  method: PUT
+  url: http://localhost:8080/api/productos-proveedores/1
+  body:
+    type: json
+    data: |-
+      {
+        "precioCompra": 13.75
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

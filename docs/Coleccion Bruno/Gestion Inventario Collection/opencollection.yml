@@ -1,0 +1,36 @@
+opencollection: 1.0.0
+
+info:
+  name: Gestion Inventario
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ""
+      port: ""
+      auth:
+        username: ""
+        password: ""
+      bypassProxy: ""
+
+request:
+  variables:
+    - name: json_web_token_09zw
+      value: ""
+    - name: json_web_token_1bfk
+      value: ""
+    - name: json_web_token_00ri
+      value: ""
+    - name: json_web_token_0il1
+      value: ""
+    - name: json_web_token_03eo
+      value: ""
+    - name: token
+      value: eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc5NzYzODEwNCwiZXhwIjoxNzk3Njc0MTA0fQ.62O6IQpnt28H9SnYYlrmjRoxKvZUnH75hcJ3hkNswLJWBjnvF6DGsGKVEQPYD_Mh
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

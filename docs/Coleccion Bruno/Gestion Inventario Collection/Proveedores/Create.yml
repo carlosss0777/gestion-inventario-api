@@ -1,0 +1,27 @@
+info:
+  name: Create
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:8080/api/proveedores
+  body:
+    type: json
+    data: |-
+      {
+        "nombreProveedor": "Distribuidora El Salvador",
+        "correo": "ventas@distribuidora.com",
+        "telefono": "22223333",
+        "direccion": "San Salvador"
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

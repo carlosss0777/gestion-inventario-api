@@ -1,0 +1,35 @@
+info:
+  name: Create
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: http://localhost:8080/api/ventas
+  body:
+    type: json
+    data: |-
+      {
+        "nombreCliente": "María López",
+        "motivo": "Venta de productos de oficina",
+        "detalles": [
+          {
+            "idProducto": 4,
+            "cantidad": 20
+          },
+          {
+            "idProducto": 4,
+            "cantidad": 10
+          }
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
