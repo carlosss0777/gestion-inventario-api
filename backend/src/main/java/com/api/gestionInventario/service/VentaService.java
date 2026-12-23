@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.api.gestionInventario.dto.request.VentaRequestDTO;
 import com.api.gestionInventario.dto.response.VentaResponseDTO;
+import com.api.gestionInventario.model.Enums.EstadoVenta;
 
 public interface VentaService {
     
@@ -12,5 +13,7 @@ public interface VentaService {
     VentaResponseDTO getById(Integer id);
 
     VentaResponseDTO create(VentaRequestDTO dto);
+
+    List<VentaResponseDTO> getByEstado(EstadoVenta estado); 
 
 }

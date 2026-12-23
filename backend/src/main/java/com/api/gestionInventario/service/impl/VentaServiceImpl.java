@@ -23,6 +23,7 @@ import com.api.gestionInventario.model.MovimientoInventario;
 import com.api.gestionInventario.model.Producto;
 import com.api.gestionInventario.model.Usuario;
 import com.api.gestionInventario.model.Venta;
+import com.api.gestionInventario.model.Enums.EstadoVenta;
 import com.api.gestionInventario.model.Enums.TipoMovimiento;
 import com.api.gestionInventario.model.Enums.TipoOrigen;
 import com.api.gestionInventario.repository.MovimientoInventarioRepository;
@@ -119,6 +120,14 @@ public class VentaServiceImpl implements VentaService {
         mInvRepository.saveAll(movimientos);
         return mapper.toDTO(saved);
 
+    }
+
+    @Override
+    public List<VentaResponseDTO> getByEstado(EstadoVenta estado) {
+        
+        return repository.findByEstado(estado).stream()
+                .map(mapper::toDTO)
+                .collect(Collectors.toList());
     }
 
 
