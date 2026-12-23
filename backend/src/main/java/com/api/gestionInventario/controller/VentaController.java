@@ -9,10 +9,12 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.api.gestionInventario.dto.request.VentaRequestDTO;
 import com.api.gestionInventario.dto.response.VentaResponseDTO;
+import com.api.gestionInventario.model.Enums.EstadoVenta;
 import com.api.gestionInventario.service.impl.VentaServiceImpl;
 
 import jakarta.validation.Valid;
@@ -40,4 +42,10 @@ public class VentaController {
         VentaResponseDTO response = service.create(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
+
+    @GetMapping("/estado")
+    public ResponseEntity<List<VentaResponseDTO>> getByEstado(@RequestParam EstadoVenta estado){
+        return ResponseEntity.ok(service.getByEstado(estado));
+    }
+
 }
