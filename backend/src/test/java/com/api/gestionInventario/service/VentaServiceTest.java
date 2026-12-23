@@ -35,6 +35,7 @@ import com.api.gestionInventario.mapper.DetalleVentaMapper;
 import com.api.gestionInventario.mapper.VentaMapper;
 import com.api.gestionInventario.model.Categoria;
 import com.api.gestionInventario.model.DetalleVenta;
+import com.api.gestionInventario.model.Enums.EstadoVenta;
 import com.api.gestionInventario.model.Enums.RolUsuario;
 import com.api.gestionInventario.model.Enums.TipoMovimiento;
 import com.api.gestionInventario.model.Enums.TipoOrigen;
@@ -126,6 +127,20 @@ class VentaServiceTest {
 
         assertEquals(1, result.size());
         assertEquals(10, result.get(0).getIdVenta());
+    }
+
+    @Test
+    void testGetByEstado_MapsMatchingSales() {
+        Venta venta = Venta.builder().idVenta(10).estado(EstadoVenta.ANULADA).build();
+        when(ventaRepository.findByEstado(EstadoVenta.ANULADA)).thenReturn(List.of(venta));
+        when(ventaMapper.toDTO(venta)).thenReturn(responseDTO);
+
+        List<VentaResponseDTO> result = ventaService.getByEstado(EstadoVenta.ANULADA);
+
+        assertEquals(1, result.size());
+        assertEquals(responseDTO, result.get(0));
+        verify(ventaRepository).findByEstado(EstadoVenta.ANULADA);
+        verify(ventaMapper).toDTO(venta);
     }
 
     @Test

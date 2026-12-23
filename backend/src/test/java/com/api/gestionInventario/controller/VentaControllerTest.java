@@ -1,6 +1,7 @@
 package com.api.gestionInventario.controller;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -72,6 +73,28 @@ class VentaControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.idVenta").value(10))
                 .andExpect(jsonPath("$.total").value(5.00));
+    }
+
+    @Test
+    @WithMockUser(roles = "OPERADOR")
+    void testGetByEstado_ValidEstado_Returns200AndJson() throws Exception {
+        when(ventaService.getByEstado(EstadoVenta.ANULADA)).thenReturn(List.of(ventaResponse));
+
+        mockMvc.perform(get("/api/ventas/estado").param("estado", "ANULADA"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].idVenta").value(10));
+
+        verify(ventaService).getByEstado(eq(EstadoVenta.ANULADA));
+    }
+
+    @Test
+    @WithMockUser(roles = "OPERADOR")
+    void testGetByEstado_InvalidEstado_Returns400() throws Exception {
+        mockMvc.perform(get("/api/ventas/estado").param("estado", "INVALIDO"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_REQUEST_PARAMETER"));
+
+        verifyNoInteractions(ventaService);
     }
 
     @Test
