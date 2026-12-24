@@ -151,6 +151,26 @@ class VentaServiceTest {
     }
 
     @Test
+    void testAnularVenta_UpdatesEstadoAndSavesSale() {
+        Venta venta = Venta.builder().idVenta(10).estado(EstadoVenta.COMPLETADA).build();
+        when(ventaRepository.findById(10)).thenReturn(Optional.of(venta));
+
+        ventaService.anularVenta(10);
+
+        assertEquals(EstadoVenta.ANULADA, venta.getEstado());
+        verify(ventaRepository).save(venta);
+    }
+
+    @Test
+    void testAnularVenta_WhenMissing_ThrowsNotFound() {
+        when(ventaRepository.findById(99)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> ventaService.anularVenta(99));
+
+        verify(ventaRepository, never()).save(any());
+    }
+
+    @Test
     void testCreate_SavesSaleDetailsAndStockMovements() {
         DetalleVentaRequestDTO detailRequest = new DetalleVentaRequestDTO(2, 2);
         VentaRequestDTO request = new VentaRequestDTO(

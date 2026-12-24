@@ -7,6 +7,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -95,6 +96,15 @@ class VentaControllerTest {
                 .andExpect(jsonPath("$.code").value("INVALID_REQUEST_PARAMETER"));
 
         verifyNoInteractions(ventaService);
+    }
+
+    @Test
+    @WithMockUser(roles = "OPERADOR")
+    void testAnularVenta_Operator_Returns204() throws Exception {
+        mockMvc.perform(put("/api/ventas/anular/10"))
+                .andExpect(status().isNoContent());
+
+        verify(ventaService).anularVenta(10);
     }
 
     @Test
