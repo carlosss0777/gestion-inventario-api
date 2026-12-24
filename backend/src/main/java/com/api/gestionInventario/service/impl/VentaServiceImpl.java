@@ -130,5 +130,17 @@ public class VentaServiceImpl implements VentaService {
                 .collect(Collectors.toList());
     }
 
+    @Override
+    public void anularVenta(Integer id) {
+        Venta venta = repository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Venta no encontrada con id: " + id));
+
+        venta.setEstado(EstadoVenta.ANULADA);
+
+        repository.save(venta);
+
+    }
+
+    
 
 }

@@ -16,4 +16,6 @@ public interface VentaService {
 
     List<VentaResponseDTO> getByEstado(EstadoVenta estado); 
 
+    void anularVenta(Integer id);
+
 }
