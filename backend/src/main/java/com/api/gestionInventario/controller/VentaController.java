@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -46,6 +47,12 @@ public class VentaController {
     @GetMapping("/estado")
     public ResponseEntity<List<VentaResponseDTO>> getByEstado(@RequestParam EstadoVenta estado){
         return ResponseEntity.ok(service.getByEstado(estado));
+    }
+
+    @PutMapping("/anular/{id}")
+    public ResponseEntity<Void> anularVenta(@PathVariable Integer id){
+        service.anularVenta(id);
+        return ResponseEntity.noContent().build();
     }
 
 }
