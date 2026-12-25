@@ -1,9 +1,10 @@
 package com.api.gestionInventario.controller;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.api.gestionInventario.dto.request.VentaRequestDTO;
 import com.api.gestionInventario.dto.response.VentaResponseDTO;
+import com.api.gestionInventario.dto.response.VentaResumenDTO;
 import com.api.gestionInventario.model.Enums.EstadoVenta;
 import com.api.gestionInventario.service.impl.VentaServiceImpl;
 
@@ -29,8 +31,8 @@ public class VentaController {
     private final VentaServiceImpl service;
 
     @GetMapping
-    public ResponseEntity<List<VentaResponseDTO>> getAll() {
-        return ResponseEntity.ok(service.getAll());
+    public Page<VentaResumenDTO> get(@RequestParam(required = false) EstadoVenta estado, Pageable pageable) {
+        return service.get(estado, pageable);
     }
 
     @GetMapping("/{id}")
@@ -44,11 +46,7 @@ public class VentaController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @GetMapping("/estado")
-    public ResponseEntity<List<VentaResponseDTO>> getByEstado(@RequestParam EstadoVenta estado){
-        return ResponseEntity.ok(service.getByEstado(estado));
-    }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/anular/{id}")
     public ResponseEntity<Void> anularVenta(@PathVariable Integer id){
         service.anularVenta(id);
