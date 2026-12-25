@@ -7,6 +7,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import com.api.gestionInventario.model.Venta;
 import com.api.gestionInventario.model.Enums.EstadoVenta;
@@ -24,4 +26,10 @@ public interface VentaRepository extends JpaRepository<Venta, Integer>{
 
     @EntityGraph(attributePaths = {"detalles", "detalles.producto", "usuario"})
     Optional<Venta> findWithDetallesByIdVenta(Integer idVenta);
+
+    @Query("""
+        SELECT v FROM Venta v
+        WHERE (:estado IS NULL OR v.estado = :estado)
+    """)
+    Page<Venta> buscar(@Param("estado") EstadoVenta estado, Pageable pageable);
 }
