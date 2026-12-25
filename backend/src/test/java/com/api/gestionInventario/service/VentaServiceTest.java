@@ -23,12 +23,16 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 import com.api.gestionInventario.dto.request.DetalleVentaRequestDTO;
 import com.api.gestionInventario.dto.request.VentaRequestDTO;
 import com.api.gestionInventario.dto.response.VentaResponseDTO;
+import com.api.gestionInventario.dto.response.VentaResumenDTO;
 import com.api.gestionInventario.exception.InsufficientStockException;
 import com.api.gestionInventario.exception.ResourceNotFoundException;
 import com.api.gestionInventario.mapper.DetalleVentaMapper;
@@ -118,29 +122,23 @@ class VentaServiceTest {
     }
 
     @Test
-    void testGetAll_MapsSales() {
-        Venta venta = Venta.builder().idVenta(10).build();
-        when(ventaRepository.findAll()).thenReturn(List.of(venta));
-        when(ventaMapper.toDTO(venta)).thenReturn(responseDTO);
-
-        List<VentaResponseDTO> result = ventaService.getAll();
-
-        assertEquals(1, result.size());
-        assertEquals(10, result.get(0).getIdVenta());
-    }
-
-    @Test
-    void testGetByEstado_MapsMatchingSales() {
+    void testGet_MapsPageOfFilteredSales() {
         Venta venta = Venta.builder().idVenta(10).estado(EstadoVenta.ANULADA).build();
-        when(ventaRepository.findByEstado(EstadoVenta.ANULADA)).thenReturn(List.of(venta));
-        when(ventaMapper.toDTO(venta)).thenReturn(responseDTO);
+        VentaResumenDTO summary = VentaResumenDTO.builder()
+                .idVenta(10)
+                .estado(EstadoVenta.ANULADA)
+                .build();
+        PageRequest pageable = PageRequest.of(0, 10);
+        when(ventaRepository.buscar(EstadoVenta.ANULADA, pageable))
+                .thenReturn(new PageImpl<>(List.of(venta)));
+        when(ventaMapper.toVentaResumenDTO(venta)).thenReturn(summary);
 
-        List<VentaResponseDTO> result = ventaService.getByEstado(EstadoVenta.ANULADA);
+        Page<VentaResumenDTO> result = ventaService.get(EstadoVenta.ANULADA, pageable);
 
-        assertEquals(1, result.size());
-        assertEquals(responseDTO, result.get(0));
-        verify(ventaRepository).findByEstado(EstadoVenta.ANULADA);
-        verify(ventaMapper).toDTO(venta);
+        assertEquals(1, result.getTotalElements());
+        assertEquals(summary, result.getContent().get(0));
+        verify(ventaRepository).buscar(EstadoVenta.ANULADA, pageable);
+        verify(ventaMapper).toVentaResumenDTO(venta);
     }
 
     @Test
@@ -190,7 +188,7 @@ class VentaServiceTest {
             sale.setIdVenta(10);
             return sale;
         });
-        when(ventaMapper.toDTO(any(Venta.class))).thenReturn(responseDTO);
+        when(ventaMapper.toVentaDetalladaDTO(any(Venta.class))).thenReturn(responseDTO);
         doAnswer(invocation -> {
             Iterable<MovimientoInventario> movements = invocation.getArgument(0);
             movements.forEach(savedMovements::add);
