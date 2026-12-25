@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 
 import com.api.gestionInventario.dto.response.DetalleVentaResponseDTO;
 import com.api.gestionInventario.dto.response.VentaResponseDTO;
+import com.api.gestionInventario.dto.response.VentaResumenDTO;
 import com.api.gestionInventario.model.DetalleVenta;
 import com.api.gestionInventario.model.Venta;
 
@@ -17,7 +18,7 @@ import lombok.RequiredArgsConstructor;
 public class VentaMapper {
     private final DetalleVentaMapper dvMapper;
 
-    public VentaResponseDTO toDTO(Venta v){
+    public VentaResponseDTO toVentaDetalladaDTO(Venta v){
         if(v == null) return null;
 
         List<DetalleVentaResponseDTO> detalles = new ArrayList<>();
@@ -37,6 +38,21 @@ public class VentaMapper {
                 .total(v.getTotal())
                 .fechaHora(v.getFechaHora())
                 .detalles(detalles)
+                .build();
+
+        return venta;
+    }
+
+    public VentaResumenDTO toVentaResumenDTO(Venta v){
+        if(v == null) return null;
+
+        VentaResumenDTO venta = VentaResumenDTO.builder()
+                .idVenta(v.getIdVenta())
+                .vendedor(v.getUsuario().getNombreUsuario() + " " + v.getUsuario().getApellidoUsuario())
+                .cliente(v.getNombreCliente())
+                .estado(v.getEstado())
+                .total(v.getTotal())
+                .fechaHora(v.getFechaHora())
                 .build();
 
         return venta;
