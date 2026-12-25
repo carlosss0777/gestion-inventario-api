@@ -4,17 +4,19 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
+import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import org.springframework.data.domain.Page;
 import com.api.gestionInventario.dto.request.DetalleVentaRequestDTO;
 import com.api.gestionInventario.dto.request.VentaRequestDTO;
 import com.api.gestionInventario.dto.response.VentaResponseDTO;
+import com.api.gestionInventario.dto.response.VentaResumenDTO;
 import com.api.gestionInventario.exception.InsufficientStockException;
+import com.api.gestionInventario.exception.ResourceAlreadyExistsException;
 import com.api.gestionInventario.exception.ResourceNotFoundException;
 import com.api.gestionInventario.mapper.DetalleVentaMapper;
 import com.api.gestionInventario.mapper.VentaMapper;
@@ -44,11 +46,10 @@ public class VentaServiceImpl implements VentaService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<VentaResponseDTO> getAll() {
+    public Page<VentaResumenDTO> get(EstadoVenta estado, Pageable pageable) {
         
-        return repository.findAll().stream()
-                .map(mapper::toDTO)
-                .collect(Collectors.toList());
+        return repository.buscar(estado, pageable)
+                .map(mapper::toVentaResumenDTO);
     }
 
     @Override
@@ -58,7 +59,7 @@ public class VentaServiceImpl implements VentaService {
         Venta venta = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Venta no encontrada con id: " + id));
 
-        return mapper.toDTO(venta);
+        return mapper.toVentaDetalladaDTO(venta);
     }
 
     @Override
@@ -118,22 +119,19 @@ public class VentaServiceImpl implements VentaService {
         }
 
         mInvRepository.saveAll(movimientos);
-        return mapper.toDTO(saved);
+        return mapper.toVentaDetalladaDTO(saved);
 
     }
 
     @Override
-    public List<VentaResponseDTO> getByEstado(EstadoVenta estado) {
-        
-        return repository.findByEstado(estado).stream()
-                .map(mapper::toDTO)
-                .collect(Collectors.toList());
-    }
-
-    @Override
+    @Transactional
     public void anularVenta(Integer id) {
         Venta venta = repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Venta no encontrada con id: " + id));
+
+        if(venta.getEstado().equals(EstadoVenta.ANULADA)){
+            throw new ResourceAlreadyExistsException("La venta ya ha sido anulada");
+        }
 
         venta.setEstado(EstadoVenta.ANULADA);
 

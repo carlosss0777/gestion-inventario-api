@@ -1,20 +1,20 @@
 package com.api.gestionInventario.service;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import com.api.gestionInventario.dto.request.VentaRequestDTO;
 import com.api.gestionInventario.dto.response.VentaResponseDTO;
+import com.api.gestionInventario.dto.response.VentaResumenDTO;
 import com.api.gestionInventario.model.Enums.EstadoVenta;
 
 public interface VentaService {
     
-    List<VentaResponseDTO> getAll();
+    Page<VentaResumenDTO> get(EstadoVenta estado, Pageable pageable);
 
     VentaResponseDTO getById(Integer id);
 
     VentaResponseDTO create(VentaRequestDTO dto);
-
-    List<VentaResponseDTO> getByEstado(EstadoVenta estado); 
 
     void anularVenta(Integer id);
 
