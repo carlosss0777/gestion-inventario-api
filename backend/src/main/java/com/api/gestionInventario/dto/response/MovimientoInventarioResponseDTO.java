@@ -24,9 +24,7 @@ public class MovimientoInventarioResponseDTO {
 
     private String nombreProducto;
 
-    private Integer idUsuario;
-
-    private String nombreUsuario;
+    private String usuario;
 
     private Integer idVenta;
 
