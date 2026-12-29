@@ -11,7 +11,7 @@ import lombok.Setter;
 @Getter @Setter
 @AllArgsConstructor @NoArgsConstructor
 @Builder
-public class DetalleVentaResponseDTO {
+public class DetalleCompraVentaResponseDTO {
 
     private Integer idProducto;
 
@@ -19,5 +19,5 @@ public class DetalleVentaResponseDTO {
 
     private Integer cantidad;
 
-    private BigDecimal precioUnitario;
+    private BigDecimal precio;
 }
