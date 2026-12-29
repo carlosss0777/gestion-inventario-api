@@ -29,5 +29,5 @@ public class VentaResponseDTO {
 
     private LocalDateTime fechaHora;
     
-    private List<DetalleVentaResponseDTO> detalles;
+    private List<DetalleCompraVentaResponseDTO> detalles;
 }

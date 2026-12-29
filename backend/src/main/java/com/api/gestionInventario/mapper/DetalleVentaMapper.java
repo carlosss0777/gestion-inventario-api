@@ -3,7 +3,7 @@ package com.api.gestionInventario.mapper;
 import org.springframework.stereotype.Component;
 
 import com.api.gestionInventario.dto.request.DetalleVentaRequestDTO;
-import com.api.gestionInventario.dto.response.DetalleVentaResponseDTO;
+import com.api.gestionInventario.dto.response.DetalleCompraVentaResponseDTO;
 import com.api.gestionInventario.model.DetalleVenta;
 import com.api.gestionInventario.model.Producto;
 import com.api.gestionInventario.model.Venta;
@@ -11,14 +11,14 @@ import com.api.gestionInventario.model.Venta;
 @Component
 public class DetalleVentaMapper {
 
-    public DetalleVentaResponseDTO toDTO(DetalleVenta dv){
+    public DetalleCompraVentaResponseDTO toDTO(DetalleVenta dv){
         if(dv == null) return null;
 
-        DetalleVentaResponseDTO detalle = DetalleVentaResponseDTO.builder()
+        DetalleCompraVentaResponseDTO detalle = DetalleCompraVentaResponseDTO.builder()
                 .idProducto(dv.getProducto().getIdProducto())
                 .producto(dv.getProducto().getNombreProducto())
                 .cantidad(dv.getCantidad())
-                .precioUnitario(dv.getPrecioUnitario())
+                .precio(dv.getPrecioUnitario())
                 .build();
 
         return detalle;
